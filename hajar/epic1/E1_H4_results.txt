@@ -1,0 +1,154 @@
+nohup: ignoring input
+26/03/25 15:23:25 WARN Utils: Your hostname, haji-virtual-machine resolves to a loopback address: 127.0.1.1; using 192.168.33.128 instead (on interface ens33)
+26/03/25 15:23:25 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/03/25 15:23:26 INFO SparkContext: Running Spark version 3.3.2
+26/03/25 15:23:26 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/03/25 15:23:27 INFO ResourceUtils: ==============================================================
+26/03/25 15:23:27 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/03/25 15:23:27 INFO ResourceUtils: ==============================================================
+26/03/25 15:23:27 INFO SparkContext: Submitted application: FlightSplicingEngine
+26/03/25 15:23:27 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/03/25 15:23:27 INFO ResourceProfile: Limiting resource is cpu
+26/03/25 15:23:27 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/03/25 15:23:27 INFO SecurityManager: Changing view acls to: haji
+26/03/25 15:23:27 INFO SecurityManager: Changing modify acls to: haji
+26/03/25 15:23:27 INFO SecurityManager: Changing view acls groups to: 
+26/03/25 15:23:27 INFO SecurityManager: Changing modify acls groups to: 
+26/03/25 15:23:27 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users  with view permissions: Set(haji); groups with view permissions: Set(); users  with modify permissions: Set(haji); groups with modify permissions: Set()
+26/03/25 15:23:27 INFO Utils: Successfully started service 'sparkDriver' on port 36809.
+26/03/25 15:23:27 INFO SparkEnv: Registering MapOutputTracker
+26/03/25 15:23:27 INFO SparkEnv: Registering BlockManagerMaster
+26/03/25 15:23:27 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/03/25 15:23:27 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/03/25 15:23:27 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/03/25 15:23:27 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-5b970c0d-5fee-4c3b-8ad8-2edb42d8b9be
+26/03/25 15:23:27 INFO MemoryStore: MemoryStore started with capacity 4.6 GiB
+26/03/25 15:23:27 INFO SparkEnv: Registering OutputCommitCoordinator
+26/03/25 15:23:27 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/03/25 15:23:28 INFO Executor: Starting executor ID driver on host 192.168.33.128
+26/03/25 15:23:28 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/03/25 15:23:28 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36083.
+26/03/25 15:23:28 INFO NettyBlockTransferService: Server created on 192.168.33.128:36083
+26/03/25 15:23:28 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/03/25 15:23:28 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.33.128, 36083, None)
+26/03/25 15:23:28 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.33.128:36083 with 4.6 GiB RAM, BlockManagerId(driver, 192.168.33.128, 36083, None)
+26/03/25 15:23:28 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.33.128, 36083, None)
+26/03/25 15:23:28 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.33.128, 36083, None)
+Total dates to process: 95
+Processed 2022-04-18 00:00:00, found 10 savings opportunities
+Processed 2022-04-21 00:00:00, found 10 savings opportunities
+Processed 2022-04-22 00:00:00, found 10 savings opportunities
+Processed 2022-05-10 00:00:00, found 10 savings opportunities
+Processed 2022-04-30 00:00:00, found 10 savings opportunities
+Processed 2022-05-04 00:00:00, found 10 savings opportunities
+Processed 2022-05-06 00:00:00, found 10 savings opportunities
+Processed 2022-05-11 00:00:00, found 10 savings opportunities
+Processed 2022-05-12 00:00:00, found 10 savings opportunities
+Processed 2022-04-29 00:00:00, found 10 savings opportunities
+Processed 2022-05-17 00:00:00, found 10 savings opportunities
+Processed 2022-04-17 00:00:00, found 10 savings opportunities
+Processed 2022-05-15 00:00:00, found 10 savings opportunities
+Processed 2022-05-16 00:00:00, found 10 savings opportunities
+Processed 2022-05-07 00:00:00, found 10 savings opportunities
+Processed 2022-04-27 00:00:00, found 10 savings opportunities
+Processed 2022-05-03 00:00:00, found 10 savings opportunities
+Processed 2022-04-19 00:00:00, found 10 savings opportunities
+Processed 2022-04-25 00:00:00, found 10 savings opportunities
+Processed 2022-05-13 00:00:00, found 10 savings opportunities
+Processed 2022-04-24 00:00:00, found 10 savings opportunities
+Processed 2022-04-20 00:00:00, found 10 savings opportunities
+Processed 2022-05-05 00:00:00, found 10 savings opportunities
+Processed 2022-05-08 00:00:00, found 10 savings opportunities
+Processed 2022-04-23 00:00:00, found 10 savings opportunities
+Processed 2022-04-26 00:00:00, found 10 savings opportunities
+Processed 2022-04-28 00:00:00, found 10 savings opportunities
+Processed 2022-05-01 00:00:00, found 10 savings opportunities
+Processed 2022-05-02 00:00:00, found 10 savings opportunities
+Processed 2022-05-14 00:00:00, found 10 savings opportunities
+Processed 2022-05-09 00:00:00, found 10 savings opportunities
+Processed 2022-05-24 00:00:00, found 10 savings opportunities
+Processed 2022-05-28 00:00:00, found 10 savings opportunities
+Processed 2022-05-29 00:00:00, found 10 savings opportunities
+Processed 2022-06-16 00:00:00, found 10 savings opportunities
+Processed 2022-05-22 00:00:00, found 10 savings opportunities
+Processed 2022-05-31 00:00:00, found 10 savings opportunities
+Processed 2022-06-06 00:00:00, found 10 savings opportunities
+Processed 2022-06-14 00:00:00, found 10 savings opportunities
+Processed 2022-05-19 00:00:00, found 10 savings opportunities
+Processed 2022-05-26 00:00:00, found 10 savings opportunities
+Processed 2022-06-10 00:00:00, found 10 savings opportunities
+Processed 2022-05-25 00:00:00, found 10 savings opportunities
+Processed 2022-05-18 00:00:00, found 10 savings opportunities
+Processed 2022-06-02 00:00:00, found 10 savings opportunities
+Processed 2022-05-23 00:00:00, found 10 savings opportunities
+Processed 2022-05-27 00:00:00, found 10 savings opportunities
+Processed 2022-05-21 00:00:00, found 10 savings opportunities
+Processed 2022-06-03 00:00:00, found 10 savings opportunities
+Processed 2022-05-20 00:00:00, found 10 savings opportunities
+Processed 2022-05-30 00:00:00, found 10 savings opportunities
+Processed 2022-06-04 00:00:00, found 10 savings opportunities
+Processed 2022-06-05 00:00:00, found 10 savings opportunities
+Processed 2022-06-07 00:00:00, found 10 savings opportunities
+Processed 2022-06-12 00:00:00, found 10 savings opportunities
+Processed 2022-06-13 00:00:00, found 10 savings opportunities
+Processed 2022-06-08 00:00:00, found 10 savings opportunities
+Processed 2022-06-09 00:00:00, found 10 savings opportunities
+Processed 2022-06-01 00:00:00, found 10 savings opportunities
+Processed 2022-06-11 00:00:00, found 10 savings opportunities
+Processed 2022-06-15 00:00:00, found 10 savings opportunities
+Processed 2022-06-17 00:00:00, found 10 savings opportunities
+Processed 2022-06-20 00:00:00, found 10 savings opportunities
+Processed 2022-06-19 00:00:00, found 10 savings opportunities
+Processed 2022-06-18 00:00:00, found 10 savings opportunities
+Processed 2022-06-21 00:00:00, found 10 savings opportunities
+Processed 2022-06-22 00:00:00, found 10 savings opportunities
+Processed 2022-06-24 00:00:00, found 10 savings opportunities
+Processed 2022-06-23 00:00:00, found 10 savings opportunities
+Processed 2022-06-27 00:00:00, found 10 savings opportunities
+Processed 2022-06-26 00:00:00, found 10 savings opportunities
+Processed 2022-06-25 00:00:00, found 10 savings opportunities
+Processed 2022-06-28 00:00:00, found 10 savings opportunities
+Processed 2022-06-29 00:00:00, found 10 savings opportunities
+Processed 2022-06-30 00:00:00, found 10 savings opportunities
+Processed 2022-07-01 00:00:00, found 10 savings opportunities
+Processed 2022-07-02 00:00:00, found 10 savings opportunities
+Processed 2022-07-04 00:00:00, found 10 savings opportunities
+Processed 2022-07-03 00:00:00, found 10 savings opportunities
+Processed 2022-07-05 00:00:00, found 10 savings opportunities
+Processed 2022-07-06 00:00:00, found 10 savings opportunities
+Processed 2022-07-07 00:00:00, found 10 savings opportunities
+Processed 2022-07-08 00:00:00, found 10 savings opportunities
+Processed 2022-07-11 00:00:00, found 10 savings opportunities
+Processed 2022-07-09 00:00:00, found 10 savings opportunities
+Processed 2022-07-10 00:00:00, found 10 savings opportunities
+Processed 2022-07-12 00:00:00, found 10 savings opportunities
+Processed 2022-07-13 00:00:00, found 10 savings opportunities
+Processed 2022-07-14 00:00:00, found 10 savings opportunities
+Processed 2022-07-17 00:00:00, found 10 savings opportunities
+Processed 2022-07-16 00:00:00, found 10 savings opportunities
+Processed 2022-07-15 00:00:00, found 10 savings opportunities
+Processed 2022-07-20 00:00:00, found 10 savings opportunities
+Processed 2022-07-19 00:00:00, found 10 savings opportunities
+Processed 2022-07-18 00:00:00, found 10 savings opportunities
+
+Total savings opportunities found: 950
+Row(origin='LGA', connect_via='CLT', destination='ATL', airline_leg1='Delta', airline_leg2='American Airlines', total_spliced_fare=795.7, direct_fare=2057.61, savings=1261.91, layover_minutes=388.0)
+Row(origin='LGA', connect_via='CLT', destination='ATL', airline_leg1='Delta', airline_leg2='American Airlines', total_spliced_fare=795.7, direct_fare=2057.61, savings=1261.91, layover_minutes=388.0)
+Row(origin='LGA', connect_via='CLT', destination='ATL', airline_leg1='American Airlines', airline_leg2='American Airlines', total_spliced_fare=795.7, direct_fare=2057.61, savings=1261.91, layover_minutes=253.0)
+Row(origin='LGA', connect_via='CLT', destination='ATL', airline_leg1='American Airlines', airline_leg2='American Airlines', total_spliced_fare=795.7, direct_fare=2057.61, savings=1261.91, layover_minutes=253.0)
+Row(origin='LGA', connect_via='CLT', destination='ATL', airline_leg1='JetBlue Airways', airline_leg2='American Airlines', total_spliced_fare=795.7, direct_fare=2057.61, savings=1261.91, layover_minutes=253.0)
+Row(origin='LGA', connect_via='CLT', destination='ATL', airline_leg1='JetBlue Airways', airline_leg2='American Airlines', total_spliced_fare=795.7, direct_fare=2057.61, savings=1261.91, layover_minutes=253.0)
+Row(origin='ORD', connect_via='CLT', destination='ATL', airline_leg1='American Airlines', airline_leg2='American Airlines', total_spliced_fare=549.7, direct_fare=1718.6, savings=1168.8999999999999, layover_minutes=275.0)
+Row(origin='ORD', connect_via='CLT', destination='ATL', airline_leg1='American Airlines', airline_leg2='American Airlines', total_spliced_fare=549.7, direct_fare=1718.6, savings=1168.8999999999999, layover_minutes=169.0)
+Row(origin='ORD', connect_via='CLT', destination='ATL', airline_leg1='American Airlines', airline_leg2='American Airlines', total_spliced_fare=562.7, direct_fare=1718.6, savings=1155.8999999999999, layover_minutes=467.0)
+Row(origin='ORD', connect_via='CLT', destination='ATL', airline_leg1='United', airline_leg2='American Airlines', total_spliced_fare=585.7, direct_fare=1718.6, savings=1132.8999999999999, layover_minutes=240.0)
+Row(origin='PHL', connect_via='CLT', destination='ATL', airline_leg1='Frontier Airlines', airline_leg2='American Airlines', total_spliced_fare=501.09000000000003, direct_fare=1627.61, savings=1126.52, layover_minutes=231.0)
+Row(origin='PHL', connect_via='CLT', destination='ATL', airline_leg1='Frontier Airlines', airline_leg2='American Airlines', total_spliced_fare=501.09000000000003, direct_fare=1627.61, savings=1126.52, layover_minutes=231.0)
+Row(origin='ORD', connect_via='CLT', destination='ATL', airline_leg1='United', airline_leg2='American Airlines', total_spliced_fare=675.7, direct_fare=1718.6, savings=1042.8999999999999, layover_minutes=457.0)
+Row(origin='ORD', connect_via='CLT', destination='ATL', airline_leg1='United', airline_leg2='American Airlines', total_spliced_fare=675.7, direct_fare=1718.6, savings=1042.8999999999999, layover_minutes=240.0)
+Row(origin='ORD', connect_via='CLT', destination='ATL', airline_leg1='United', airline_leg2='American Airlines', total_spliced_fare=675.7, direct_fare=1718.6, savings=1042.8999999999999, layover_minutes=457.0)
+Row(origin='ORD', connect_via='CLT', destination='ATL', airline_leg1='American Airlines', airline_leg2='American Airlines', total_spliced_fare=720.7, direct_fare=1718.6, savings=997.8999999999999, layover_minutes=351.0)
+Row(origin='ORD', connect_via='CLT', destination='ATL', airline_leg1='United', airline_leg2='American Airlines', total_spliced_fare=299.7, direct_fare=1297.6, savings=997.8999999999999, layover_minutes=150.0)
+Row(origin='ORD', connect_via='CLT', destination='ATL', airline_leg1='American Airlines', airline_leg2='American Airlines', total_spliced_fare=299.7, direct_fare=1297.6, savings=997.8999999999999, layover_minutes=143.0)
+Row(origin='PHL', connect_via='CLT', destination='ATL', airline_leg1='American Airlines', airline_leg2='American Airlines', total_spliced_fare=780.7, direct_fare=1627.61, savings=846.9099999999999, layover_minutes=455.0)
+Row(origin='PHL', connect_via='CLT', destination='ATL', airline_leg1='American Airlines', airline_leg2='American Airlines', total_spliced_fare=780.7, direct_fare=1627.61, savings=846.9099999999999, layover_minutes=455.0)
