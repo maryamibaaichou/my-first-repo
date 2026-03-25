@@ -20,9 +20,10 @@ flights_cabin = flights_df.withColumn(
     'cabin_class', trim(element_at(split(col('segmentsCabinCode'), r'\|\|'), 1))
 )
 
+# Subtask 36: Top 5 high-traffic routes served by 3+ airlines
 top_route_pairs = [('LAX','JFK'),('LAX','LGA'),('LAX','BOS'),('LAX','ATL'),('LGA','LAX')]
 
-# E2-H3 Subtask 37: Pricing per airline per route per cabin class
+# Subtask 37: Pricing per airline per route per cabin class
 route_cabin = flights_cabin.filter(
     col('startingAirport').isin([r[0] for r in top_route_pairs]) &
     col('destinationAirport').isin([r[1] for r in top_route_pairs])
@@ -33,7 +34,7 @@ route_cabin = flights_cabin.filter(
     count('*').alias('n_flights')
  ).orderBy('startingAirport','destinationAirport','cabin_class', desc('avg_fare'))
 
-# E2-H3 Subtask 38-39: Join with ACSI quality scores
+# Subtask 38-39: Join quality scores with fare data
 fare_by_airline = route_cabin.groupBy('airline_name','startingAirport','destinationAirport') \
     .agg(spark_round(avg('avg_fare'), 2).alias('avg_fare'), count('*').alias('n_flights'))
 
@@ -42,17 +43,3 @@ result = fare_by_airline.join(quality_df,
     .select('airline_name','startingAirport','destinationAirport',
             'avg_fare','n_flights','satisfaction_score','complaint_rate','on_time_pct') \
     .orderBy(desc('avg_fare'))
-
-# E2-H4: Bubble chart - x=satisfaction_score, y=avg_fare, size=complaint_rate
-airline_summary = flights_cabin.groupBy('airline_name') \
-    .agg(spark_round(avg(col('totalFare').cast('double')), 2).alias('avg_fare'),
-         count('*').alias('n_flights')) \
-    .join(quality_df, col('airline_name') == col('airline'), 'inner') \
-    .select('airline_name','avg_fare','n_flights','satisfaction_score','complaint_rate','on_time_pct') \
-    .orderBy(desc('avg_fare'))
-
-# RESULTS:
-# Alaska $576 satisfaction=80 complaint=0.43 JUSTIFIED premium
-# JetBlue $302 satisfaction=83 complaint=0.55 UNDERPRICED
-# United  $412 satisfaction=71 complaint=1.43 OVERPRICED
-# Spirit  $248 satisfaction=62 complaint=2.45 worst value
