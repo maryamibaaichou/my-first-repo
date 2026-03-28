@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyQuery — Flight Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursor-trail"></div>
+
+<!-- Plane loader -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-runway">
+      <div class="loader-plane" id="loader-plane">✈</div>
+      <div class="loader-line"></div>
+    </div>
+    <div class="loader-text" id="loader-text">Initializing flight systems</div>
+    <div class="loader-dots"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<div class="app" id="app">
+
+  <!-- ══ HEADER ══ -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="brand-mark">✦</div>
+      <div class="brand-name">
+        <span class="brand-sky">Sky</span><span class="brand-query">Query</span>
+        <span class="brand-edition">Intelligence Terminal</span>
+      </div>
+    </div>
+    <div class="header-status">
+      <div class="status-pill" id="status-pill">
+        <span class="status-pip" id="status-pip"></span>
+        <span id="status-text">Connecting</span>
+      </div>
+      <div class="header-meta">
+        <span id="latency-badge">—ms</span>
+        <span class="meta-sep">·</span>
+        <span id="query-count-badge">0 queries</span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <div class="nav-chip active" data-table="flights" onclick="toggleChip(this)">flights <span class="chip-n">500K</span></div>
+      <div class="nav-chip active" data-table="airports" onclick="toggleChip(this)">airports <span class="chip-n">79K</span></div>
+      <div class="nav-chip" data-table="runways" onclick="toggleChip(this)">runways <span class="chip-n">45K</span></div>
+    </nav>
+    <div class="header-actions">
+      <button class="hbtn" onclick="clearChat()">Clear</button>
+      <button class="hbtn export-btn" id="export-btn" onclick="exportLastResult()" style="display:none">↓ CSV</button>
+    </div>
+  </header>
+
+  <!-- ══ BODY ══ -->
+  <div class="body">
+
+    <!-- LEFT: Chat -->
+    <main class="chat-col">
+
+      <div class="chat-area" id="chat-area">
+
+        <!-- Welcome -->
+        <div class="welcome" id="welcome">
+          <div class="welcome-body">
+
+            <div class="w-eyebrow">EXPEDIA · 15 MILLION RECORDS · CLAUDE AI</div>
+            <h1 class="w-title">
+              Ask anything<br/>
+              about <em>flight prices.</em>
+            </h1>
+            <p class="w-desc">
+              Type a question in plain English. SkyQuery translates it to SQL,
+              queries the aviation database, and returns structured insights in seconds.
+            </p>
+
+            <div class="w-cards">
+              <div class="w-card" onclick="fireQuery('What are the top 10 most expensive routes by average fare?')">
+                <div class="w-card-label">ROUTES</div>
+                <div class="w-card-q">Top 10 most expensive routes</div>
+              </div>
+              <div class="w-card" onclick="fireQuery('Compare average fares between Delta and American Airlines')">
+                <div class="w-card-label">AIRLINES</div>
+                <div class="w-card-q">Delta vs American fares</div>
+              </div>
+              <div class="w-card" onclick="fireQuery('What is the average fare for non-stop vs connecting flights?')">
+                <div class="w-card-label">ANALYSIS</div>
+                <div class="w-card-q">Non-stop premium analysis</div>
+              </div>
+              <div class="w-card" onclick="fireQuery('Show me the cheapest flights from JFK')">
+                <div class="w-card-label">BUDGET</div>
+                <div class="w-card-q">Cheapest JFK departures</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Input -->
+      <div class="input-zone">
+        <div class="input-row">
+          <div class="input-wrap" id="input-wrap">
+            <textarea
+              id="query-input"
+              placeholder="Ask a question about flights..."
+              rows="1"
+              autocomplete="off"
+              spellcheck="false"
+            ></textarea>
+            <button class="send-btn" id="send-btn" onclick="handleSend()">
+              <span class="send-icon">✈</span>
+            </button>
+          </div>
+        </div>
+        <div class="input-hint">
+          <span><kbd>↵</kbd> send &nbsp;·&nbsp; <kbd>⇧↵</kbd> new line</span>
+          <span id="char-count"></span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT: Info panel -->
+    <aside class="info-panel">
+
+      <div class="panel-block">
+        <div class="panel-label">QUICK QUERIES</div>
+        <div class="quick-list">
+          <div class="quick-item" onclick="fireQuery('What is the average ticket fare?')">
+            <span class="qi-num">01</span>
+            <span class="qi-text">Average fare</span>
+          </div>
+          <div class="quick-item" onclick="fireQuery('What are the top 5 airlines by number of flights?')">
+            <span class="qi-num">02</span>
+            <span class="qi-text">Top 5 airlines</span>
+          </div>
+          <div class="quick-item" onclick="fireQuery('Show me the 10 most expensive routes by average fare')">
+            <span class="qi-num">03</span>
+            <span class="qi-text">Expensive routes</span>
+          </div>
+          <div class="quick-item" onclick="fireQuery('What percentage of flights are non-stop?')">
+            <span class="qi-num">04</span>
+            <span class="qi-text">Non-stop rate</span>
+          </div>
+          <div class="quick-item" onclick="fireQuery('Which airports have the highest average departure fares?')">
+            <span class="qi-num">05</span>
+            <span class="qi-text">Expensive airports</span>
+          </div>
+          <div class="quick-item" onclick="fireQuery('What is the distribution of flights by airline?')">
+            <span class="qi-num">06</span>
+            <span class="qi-text">Airline distribution</span>
+          </div>
+          <div class="quick-item" onclick="fireQuery('Show me flights from ATL under $200')">
+            <span class="qi-num">07</span>
+            <span class="qi-text">Cheap ATL flights</span>
+          </div>
+          <div class="quick-item" onclick="fireQuery('Compare average fares between Delta and American Airlines')">
+            <span class="qi-num">08</span>
+            <span class="qi-text">Delta vs American</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-label">FLIGHT LOG</div>
+        <div class="flight-log" id="flight-log">
+          <div class="log-empty">No queries yet</div>
+        </div>
+      </div>
+
+      <div class="panel-block panel-stats">
+        <div class="panel-label">SYSTEM</div>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="stat-val" id="s-queries">0</div>
+            <div class="stat-key">QUERIES</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val" id="s-latency">—</div>
+            <div class="stat-key">AVG MS</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val gold" id="s-rows">—</div>
+            <div class="stat-key">LAST ROWS</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val navy" id="s-corrections">0</div>
+            <div class="stat-key">SQL FIXES</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <div class="pf-line"><span class="pf-key">Engine</span><span class="pf-val">Claude AI</span></div>
+        <div class="pf-line"><span class="pf-key">Backend</span><span class="pf-val">FastAPI · SQLite</span></div>
+        <div class="pf-line"><span class="pf-key">Dataset</span><span class="pf-val">Expedia 2022</span></div>
+        <div class="pf-line"><span class="pf-key">Self-correct</span><span class="pf-val">3× retry loop</span></div>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+<script src="scripts/api.js"></script>
+<script src="scripts/sql-renderer.js"></script>
+<script src="scripts/table-renderer.js"></script>
+<script src="scripts/map-renderer.js"></script>
+<script src="scripts/chart-renderer.js"></script>
+<script src="scripts/chat.js"></script>
+</body>
+</html>
