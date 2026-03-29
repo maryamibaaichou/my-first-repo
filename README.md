@@ -167,6 +167,6 @@ Start backend: `cd hajar/epic3/flight_backend/backend && python3 runApp.py`
 
 ## Project Management
 
-- Tool: JIRA (Agile/Scrum) — 4 sprints
+- Tool: JIRA (Agile/Scrum) — 3 sprints
 - Total stories: 31 (14 Hajar + 17 Maryam)
 - Hard stories: 11 (6 Hajar + 5 Maryam)
